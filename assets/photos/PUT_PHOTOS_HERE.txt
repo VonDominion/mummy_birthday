@@ -1,0 +1,4 @@
+Put your mother's photos in this folder.
+
+Use these filenames:
+photo1.jpg through photo10.jpg

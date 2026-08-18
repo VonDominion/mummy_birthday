@@ -1,0 +1,249 @@
+:root {
+  --bg: #0b090a;
+  --paper: #f3e9da;
+  --muted: #b9aa98;
+  --gold: #d9b77a;
+  --gold-soft: rgba(217,183,122,.45);
+  --line: rgba(217,183,122,.72);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+body.is-loading { overflow: hidden; }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  background: #090708;
+  transition: opacity 900ms ease, visibility 900ms ease;
+}
+.loader.hidden { opacity: 0; visibility: hidden; }
+.loader-heart {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  color: var(--gold);
+  animation: pulse 1.7s ease-in-out infinite;
+}
+.loader p { margin: 0; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; font-size: 10px; }
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(184,132,73,.13), transparent 28%),
+    radial-gradient(circle at 20% 80%, rgba(120,78,50,.08), transparent 25%),
+    #0b090a;
+}
+.hero::before,
+.celebration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background-image: radial-gradient(rgba(255,255,255,.6) .7px, transparent .7px);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+.ambient-glow {
+  position: absolute;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  background: rgba(211,166,95,.08);
+  filter: blur(70px);
+  animation: breathe 6s ease-in-out infinite;
+}
+.hero-content { position: relative; text-align: center; z-index: 1; }
+.eyebrow, .celebration-small {
+  display: block;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .35em;
+  font-size: 10px;
+  margin-bottom: 22px;
+}
+.hero h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: .8;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.hero h1 span { color: var(--gold); font-size: .45em; vertical-align: .25em; }
+.hero p { margin: 34px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.scroll-indicator { width: 1px; height: 55px; background: rgba(255,255,255,.2); margin: 34px auto 0; overflow: hidden; }
+.scroll-indicator span { display: block; width: 100%; height: 35%; background: var(--gold); animation: scrollLine 1.8s ease-in-out infinite; }
+
+.memory-stage {
+  height: 500vh;
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(151,104,63,.06), transparent 35%),
+    #0b090a;
+}
+.thread {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+.thread path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgba(217,183,122,.22));
+}
+.thread-glow {
+  position: sticky;
+  top: 38vh;
+  width: 18vw;
+  height: 18vw;
+  margin: -35vh auto 0;
+  border-radius: 50%;
+  background: rgba(217,183,122,.055);
+  filter: blur(55px);
+  pointer-events: none;
+}
+.memory-counter {
+  position: fixed;
+  right: 34px;
+  top: 50%;
+  z-index: 10;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 7px;
+  color: rgba(243,233,218,.38);
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.memory-counter span:first-child { color: var(--gold); }
+
+.photo {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: min(310px, 42vw);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+.photo-frame {
+  position: relative;
+  padding: 9px 9px 26px;
+  background: #eee3d3;
+  box-shadow: 0 25px 70px rgba(0,0,0,.5);
+  transform: rotate(var(--rotation));
+}
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+  pointer-events: none;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: linear-gradient(135deg, #2b2420, #121011);
+}
+.photo-a { --rotation: -4deg; }
+.photo-b { --rotation: 3deg; }
+.photo-c { --rotation: -2deg; }
+.photo-d { --rotation: 4deg; }
+.photo-e { --rotation: -5deg; }
+.photo-f { --rotation: 2deg; }
+.photo-g { --rotation: -3deg; }
+.photo-h { --rotation: 5deg; }
+.photo-i { --rotation: -2deg; }
+.photo-j { --rotation: 3deg; }
+
+.memory-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  color: rgba(243,233,218,.25);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: 9px;
+}
+
+.celebration {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(214,170,95,.14), transparent 22%),
+    #090708;
+}
+#fireworks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.celebration-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  opacity: 0;
+  transform: scale(.88);
+}
+.celebration.revealed .celebration-content { animation: revealCelebration 1.5s cubic-bezier(.2,.8,.2,1) forwards; }
+.celebration h2, .celebration h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+}
+.celebration h2 { font-size: clamp(60px, 10vw, 140px); line-height: .72; letter-spacing: -.04em; }
+.celebration h3 { margin-top: 20px; font-size: clamp(48px, 7vw, 90px); color: var(--gold); }
+.celebration h3 span { color: #e6b2a8; font-size: .55em; vertical-align: .22em; }
+.celebration p { margin-top: 28px; color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+.burst-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 40px; height: 40px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+}
+.celebration.revealed .burst-ring { animation: ring 1.2s ease-out .25s forwards; }
+
+@keyframes breathe { 0%,100%{transform:scale(.85);opacity:.65}50%{transform:scale(1.1);opacity:1} }
+@keyframes pulse { 0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)} }
+@keyframes scrollLine { 0%{transform:translateY(-120%)}100%{transform:translateY(400%)} }
+@keyframes revealCelebration { to { opacity: 1; transform: scale(1); } }
+@keyframes ring { 0%{width:40px;height:40px;opacity:.8}100%{width:500px;height:500px;opacity:0} }
+
+@media (max-width: 700px) {
+  .photo { width: min(260px, 65vw); }
+  .memory-counter { right: 16px; }
+  .thread path { stroke-width: 1.4; }
+  .hero h1 { font-size: 72px; }
+  .celebration h2 { font-size: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

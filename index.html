@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mummy ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-heart">♡</div>
+    <p>For Mummy</p>
+  </div>
+
+  <main id="experience" aria-label="Birthday memory experience">
+    <section class="hero" id="hero">
+      <div class="ambient-glow"></div>
+      <div class="hero-content">
+        <span class="eyebrow">A little something</span>
+        <h1>For Mummy <span>♥</span></h1>
+        <p>Scroll slowly.</p>
+        <div class="scroll-indicator"><span></span></div>
+      </div>
+    </section>
+
+    <section class="memory-stage" id="memories">
+      <div class="thread-glow"></div>
+      <svg class="thread" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="threadPath" d="M500,0 C300,120 720,220 500,340 C280,460 730,560 500,680 C300,790 720,900 500,1000" />
+      </svg>
+
+      <div class="memory-counter"><span id="currentMemory">01</span><span>/</span><span id="totalMemory">10</span></div>
+
+      <div class="photo photo-a" data-index="0"><div class="photo-frame"><img src="assets/photos/photo1.jpeg" alt="Memory 1"></div></div>
+      <div class="photo photo-b" data-index="1"><div class="photo-frame"><img src="assets/photos/photo2.jpeg" alt="Memory 2"></div></div>
+      <div class="photo photo-c" data-index="2"><div class="photo-frame"><img src="assets/photos/photo3.jpeg" alt="Memory 3"></div></div>
+      <div class="photo photo-d" data-index="3"><div class="photo-frame"><img src="assets/photos/photo4.jpeg" alt="Memory 4"></div></div>
+      <div class="photo photo-e" data-index="4"><div class="photo-frame"><img src="assets/photos/photo5.jpeg" alt="Memory 5"></div></div>
+      <div class="photo photo-f" data-index="5"><div class="photo-frame"><img src="assets/photos/photo6.jpeg" alt="Memory 6"></div></div>
+      <div class="photo photo-g" data-index="6"><div class="photo-frame"><img src="assets/photos/photo7.jpeg" alt="Memory 7"></div></div>
+      <div class="photo photo-h" data-index="7"><div class="photo-frame"><img src="assets/photos/photo8.jpeg" alt="Memory 8"></div></div>
+      <div class="photo photo-i" data-index="8"><div class="photo-frame"><img src="assets/photos/photo9.jpeg" alt="Memory 9"></div></div>
+      <div class="photo photo-j" data-index="9"><div class="photo-frame"><img src="assets/photos/photo10.jpeg" alt="Memory 10"></div></div>
+
+      <div class="memory-hint">keep scrolling</div>
+    </section>
+
+    <section class="celebration" id="celebration">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="celebration-stars"></div>
+      <div class="celebration-content">
+        <div class="burst-ring"></div>
+        <span class="celebration-small">today is yours</span>
+        <h2>Happy Birthday</h2>
+        <h3>Mummy <span>♥</span></h3>
+        <p>Have the most beautiful day.</p>
+      </div>
+      <div class="final-photos" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
